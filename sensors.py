@@ -13,7 +13,7 @@ import config
 # Must be set before gpiozero is imported.
 os.environ.setdefault("GPIOZERO_PIN_FACTORY", config.PIN_FACTORY)
 
-from gpiozero import DigitalInputDevice, DigitalOutputDevice  # noqa: E402
+from gpiozero import Buzzer, DigitalInputDevice, DigitalOutputDevice  # noqa: E402
 
 SPEED_OF_SOUND_M_S = 343.0
 TRIGGER_PULSE_S = 0.00001  # 10us, per HC-SR04 datasheet
@@ -88,6 +88,7 @@ class SlotMonitor:
                 DigitalOutputDevice(slot["trig"], initial_value=False),
                 DigitalInputDevice(slot["echo"]),
             )
+        self._buzzer = Buzzer(config.BUZZER_PIN)
         self._stop = threading.Event()
         self._thread = threading.Thread(target=self._run, daemon=True)
 
@@ -100,6 +101,7 @@ class SlotMonitor:
         for trig, echo in self._sensors.values():
             trig.close()
             echo.close()
+        self._buzzer.close()
 
     def get_states(self):
         with self._lock:
@@ -115,7 +117,16 @@ class SlotMonitor:
                 if distance_m is not None and distance_m > config.MAX_DISTANCE_M:
                     distance_m = None
                 self._update_slot(sid, distance_m)
+                self._update_buzzer()
             self._stop.wait(config.POLL_INTERVAL_S)
+
+    def _update_buzzer(self):
+        with self._lock:
+            any_occupied = any(s.occupied for s in self._states.values())
+        if any_occupied:
+            self._buzzer.on()
+        else:
+            self._buzzer.off()
 
     def _update_slot(self, sid, distance_m):
         now = time.time()

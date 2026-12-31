@@ -28,6 +28,11 @@ if _enabled_ids:
     _ids = {int(x) for x in _enabled_ids.split(",")}
     SLOTS = [s for s in SLOTS if s["id"] in _ids]
 
+# Two-wire active buzzer: + -> this BCM pin (physical 37), - -> GND (physical 39).
+# Sounds while any slot is occupied, i.e. starting CONFIRM_SECONDS after a car
+# arrives, until every slot is free again.
+BUZZER_PIN = int(os.environ.get("BUZZER_PIN", "26"))
+
 # A slot counts as "an object is in range" when the measured distance drops
 # below this.
 OCCUPIED_THRESHOLD_M = float(os.environ.get("OCCUPIED_THRESHOLD_M", "0.5"))

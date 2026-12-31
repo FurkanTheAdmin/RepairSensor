@@ -27,6 +27,14 @@ Varsayılan pin eşlemesi ([config.py](config.py) içinde değiştirilebilir):
 | 3    | 5         | 6         |
 | 4    | 13        | 19        |
 
+## Buzzer (2 kablolu, aktif)
+
+- `+` (genelde kırmızı) -> GPIO 26 (fiziksel pin 37)
+- `-` (genelde siyah) -> GND (fiziksel pin 39)
+
+Araç 20 saniye (`CONFIRM_SECONDS`) kesintisiz görülünce buzzer ötmeye başlar,
+tüm slotlar boşalınca susar. Pin `BUZZER_PIN` ile değiştirilebilir.
+
 ## Raspberry Pi ilk kurulum (SSH erişimi olan kişi yapacak)
 
 Trixie'de sistem pip'i "externally managed" olduğu için `gpiozero`/`lgpio`/
