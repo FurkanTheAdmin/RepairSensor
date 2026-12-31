@@ -28,10 +28,12 @@ if _enabled_ids:
     _ids = {int(x) for x in _enabled_ids.split(",")}
     SLOTS = [s for s in SLOTS if s["id"] in _ids]
 
-# Two-wire active buzzer: + -> this BCM pin (physical 37), - -> GND (physical 39).
+# Melody speaker switched by a relay module: BCM pin -> relay IN1 (physical 37).
 # Sounds while any slot is occupied, i.e. starting CONFIRM_SECONDS after a car
 # arrives, until every slot is free again.
 BUZZER_PIN = int(os.environ.get("BUZZER_PIN", "26"))
+# Most relay modules switch on when IN is LOW. Set to 1 if yours is the opposite.
+BUZZER_ACTIVE_HIGH = os.environ.get("BUZZER_ACTIVE_HIGH", "0") == "1"
 
 # A slot counts as "an object is in range" when the measured distance drops
 # below this.

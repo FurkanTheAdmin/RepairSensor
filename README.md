@@ -27,10 +27,15 @@ Varsayılan pin eşlemesi ([config.py](config.py) içinde değiştirilebilir):
 | 3    | 5         | 6         |
 | 4    | 13        | 19        |
 
-## Buzzer (2 kablolu, aktif)
+## Buzzer (melodi çalan hoparlör + röle modülü)
 
-- `+` (genelde kırmızı) -> GPIO 26 (fiziksel pin 37)
-- `-` (genelde siyah) -> GND (fiziksel pin 39)
+VCC-JD-VCC jumper'ını çıkarın, sonra:
+
+- `JD-VCC` -> Pi `5V` (pin 2 veya 4)
+- `VCC` -> Pi `3.3V` (pin 1 veya 17)
+- `GND` -> Pi `GND` (pin 39)
+- `IN1` -> GPIO 26 (pin 37)
+- Hoparlörün iki aç-kapa kablosu -> 1. rölenin `COM` ve `NO` klemensleri
 
 Araç 20 saniye (`CONFIRM_SECONDS`) kesintisiz görülünce buzzer ötmeye başlar,
 tüm slotlar boşalınca susar. Pin `BUZZER_PIN` ile değiştirilebilir.

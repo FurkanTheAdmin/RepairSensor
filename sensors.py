@@ -88,7 +88,7 @@ class SlotMonitor:
                 DigitalOutputDevice(slot["trig"], initial_value=False),
                 DigitalInputDevice(slot["echo"]),
             )
-        self._buzzer = Buzzer(config.BUZZER_PIN)
+        self._buzzer = Buzzer(config.BUZZER_PIN, active_high=config.BUZZER_ACTIVE_HIGH)
         self._stop = threading.Event()
         self._thread = threading.Thread(target=self._run, daemon=True)
 
